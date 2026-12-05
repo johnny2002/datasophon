@@ -537,22 +537,18 @@ public class ServiceInstallServiceImpl implements ServiceInstallService {
                                        ClusterServiceInstanceEntity serviceInstanceEntity, List<ServiceConfig> list) {
         List<ServiceConfig> originalConfigs =
                 listServiceConfigByServiceInstance(serviceInstanceEntity);
-        Map<String, Object> originalConfigMap =
-                originalConfigs.stream()
-                        .collect(
-                                Collectors.toMap(
-                                        ServiceConfig::getName,
-                                        ServiceConfig::getValue,
-                                        (v1, v2) -> v1));
+        Map<String, Object> originalConfigMap = new HashMap<>();
+        for (ServiceConfig originalConfig : originalConfigs) {
+            originalConfigMap.put(originalConfig.getName(), originalConfig.getValue());
+        }
         for (ServiceConfig serviceConfig : list) {
             String configName = serviceConfig.getName();
-            String variableValue = String.valueOf(serviceConfig.getValue());
-            if (originalConfigMap.containsKey(configName)) {
-                String configValue = String.valueOf(originalConfigMap.get(configName));
-                if (!variableValue.equals(configValue)) {
-                    return true;
-                }
-            } else {
+            if (!originalConfigMap.containsKey(configName)) {
+                return true;
+            }
+            Object variableValue = serviceConfig.getValue();
+            Object configValue = originalConfigMap.get(configName);
+            if (variableValue == null ? configValue != null : !variableValue.equals(configValue)) {
                 return true;
             }
         }
