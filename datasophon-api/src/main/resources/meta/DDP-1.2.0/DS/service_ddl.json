@@ -12,7 +12,7 @@
       "name": "ApiServer",
       "label": "ApiServer",
       "roleType": "master",
-      "cardinality": "1",
+      "cardinality": "1+",
       "logFile": "api-server/logs/dolphinscheduler-api.log",
       "jmxPort": 12356,
       "startRunner": {

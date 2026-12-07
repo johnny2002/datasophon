@@ -2,17 +2,17 @@
   "name": "DS",
   "label": "DolphinScheduler",
   "description": "分布式易扩展的可视化工作流任务调度平台",
-  "version": "3.3.1",
+  "version": "3.2.2.1",
   "sortNum": 14,
   "dependencies":["ZOOKEEPER"],
-  "packageName": "dolphinscheduler-3.3.1.tar.gz",
-  "decompressPackageName": "dolphinscheduler-3.3.1",
+  "packageName": "dolphinscheduler-3.2.2.1.tar.gz",
+  "decompressPackageName": "dolphinscheduler-3.2.2.1",
   "roles": [
     {
       "name": "ApiServer",
       "label": "ApiServer",
       "roleType": "master",
-      "cardinality": "1",
+      "cardinality": "1+",
       "logFile": "api-server/logs/dolphinscheduler-api.log",
       "jmxPort": 12356,
       "startRunner": {
@@ -182,10 +182,12 @@
         "outputDirectory": "bin/env/",
         "templateName": "dolphinscheduler_env.ftl",
         "includeParams": [
+          "databaseType",
           "databaseUrl",
           "username",
           "password",
-          "zkUrls"
+          "zkUrls",
+          "zkNs"
         ]
       },
       {
@@ -236,6 +238,19 @@
   },
   "parameters": [
     {
+      "name": "databaseType",
+      "label": "DolphinScheduler数据库类型",
+      "description": "DolphinScheduler数据库类型",
+      "configType": "map",
+      "required": true,
+      "type": "input",
+      "value": "",
+      "configurableInWizard": true,
+      "hidden": false,
+      "defaultValue": "mysql"
+    },
+
+    {
       "name": "databaseUrl",
       "label": "DolphinScheduler数据库地址",
       "description": "",
@@ -282,6 +297,18 @@
       "configurableInWizard": true,
       "hidden": false,
       "defaultValue": "${zkUrls}"
+    },
+    {
+      "name": "zkNs",
+      "label": "ZK 命名空间",
+      "description": "",
+      "configType": "map",
+      "required": true,
+      "type": "input",
+      "value": "",
+      "configurableInWizard": true,
+      "hidden": false,
+      "defaultValue": "dolphinscheduler"
     },
     {
       "name": "data.basedir.path",

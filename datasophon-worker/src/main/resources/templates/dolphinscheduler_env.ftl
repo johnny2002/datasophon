@@ -19,7 +19,7 @@
 export JAVA_HOME=${r"${JAVA_HOME"}:-/usr/local/jdk1.8.0_333}
 
 # Database related configuration, set database type, username and password
-export DATABASE=${r"${DATABASE"}:-mysql}
+export DATABASE="${databaseType}"
 export SPRING_PROFILES_ACTIVE=${r"${DATABASE}"}
 export SPRING_DATASOURCE_URL="${databaseUrl}"
 export SPRING_DATASOURCE_USERNAME=${username}
@@ -33,6 +33,7 @@ export MASTER_FETCH_COMMAND_NUM=${r"${MASTER_FETCH_COMMAND_NUM:-10}"}
 # Registry center configuration, determines the type and link of the registry center
 export REGISTRY_TYPE=${r"${REGISTRY_TYPE"}:-zookeeper}
 export REGISTRY_ZOOKEEPER_CONNECT_STRING=${r"${REGISTRY_ZOOKEEPER_CONNECT_STRING"}:-${zkUrls}}
+export REGISTRY_ZOOKEEPER_NAMESPACE="${zkNs}"
 
 # Tasks related configurations, need to change the configuration if you use the related tasks.
 export HADOOP_HOME=${r"${HADOOP_HOME"}:-/opt/datasophon/hadoop}

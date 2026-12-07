@@ -12,7 +12,7 @@
       "name": "RangerAdmin",
       "label": "RangerAdmin",
       "roleType": "master",
-      "cardinality": "1",
+      "cardinality": "1+",
       "logFile": "/var/log/ranger/admin/ranger-admin-${host}-root.log",
       "jmxPort": 6081,
       "startRunner": {
